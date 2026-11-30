@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        :root {
+            --accent-color: #FF4D4D;
+            --font-size: 1.1rem;
+        }
+    </style>
+
+    
+    
+    
+    
+    
+    
+
+    
+    <title>AIが解けないCTFの問題を作ることはできるのか</title>
+    <meta name="description" content="AI、特にGPT 5.6 solの登場以降、AIがほとんどのCTFの問題を解けるようになってしまった。AIに解けない問題はないと言っても良いレベルである。
+">
+    <meta name="keywords" content=''>
+
+    <meta property="og:url" content="https://blog.tyage.net/post/2026/2026-11-30-ai-ctf/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AIが解けないCTFの問題を作ることはできるのか">
+    <meta property="og:description" content="AI、特にGPT 5.6 solの登場以降、AIがほとんどのCTFの問題を解けるようになってしまった。AIに解けない問題はないと言っても良いレベルである。
+">
+    <meta property="og:image" content="https://blog.tyage.net/icon/icon.jpg">
+    <meta property="og:image:secure_url" content="https://blog.tyage.net/icon/icon.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AIが解けないCTFの問題を作ることはできるのか">
+    <meta name="twitter:description" content="AI、特にGPT 5.6 solの登場以降、AIがほとんどのCTFの問題を解けるようになってしまった。AIに解けない問題はないと言っても良いレベルである。
+">
+    <meta property="twitter:domain" content="https://blog.tyage.net/post/2026/2026-11-30-ai-ctf/">
+    <meta property="twitter:url" content="https://blog.tyage.net/post/2026/2026-11-30-ai-ctf/">
+    <meta name="twitter:image" content="https://blog.tyage.net/icon/icon.jpg">
+    <meta id="theme-color" name="theme-color" content="#22272e">
+
+    
+    <link rel="canonical" href="https://blog.tyage.net/post/2026/2026-11-30-ai-ctf/">
+
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@id":"https://blog.tyage.net/#website","@type":"WebSite","name":"blog.tyage.net","url":"https://blog.tyage.net/"},{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","image":{"@type":"ImageObject","url":"https://blog.tyage.net/icon/icon.jpg"},"name":"blog.tyage.net"},"dateModified":"2026-11-30T00:00:00+09:00","datePublished":"2026-11-30T00:00:00+09:00","description":"AI、特にGPT 5.6 solの登場以降、AIがほとんどのCTFの問題を解けるようになってしまった。AIに解けない問題はないと言っても良いレベルである。 ","headline":"AIが解けないCTFの問題を作ることはできるのか","isPartOf":{"@id":"https://blog.tyage.net/#website"},"mainEntityOfPage":{"@id":"https://blog.tyage.net/post/2026/2026-11-30-ai-ctf/","@type":"WebPage"},"publisher":{"@type":"Person","image":{"@type":"ImageObject","url":"https://blog.tyage.net/icon/icon.jpg"},"name":"blog.tyage.net"}},{"@context":"https://schema.org","@id":"https://blog.tyage.net/post/2026/2026-11-30-ai-ctf/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":{"@id":"https://blog.tyage.net/","@type":"WebPage","name":"Home"},"name":"Home","position":1},{"@type":"ListItem","item":{"@id":"https://blog.tyage.net/post/","@type":"WebPage","name":"Posts"},"name":"Posts","position":2},{"@type":"ListItem","item":{"@id":"https://blog.tyage.net/post/2026/2026-11-30-ai-ctf/","@type":"WebPage","name":"AIが解けないCTFの問題を作ることはできるのか"},"name":"AIが解けないCTFの問題を作ることはできるのか","position":3}]}]}
+</script>
+
+    
+    <link rel="stylesheet" type="text/css" href="/css/main.min.css">
+
+    
+    <link id="dark-theme" rel="stylesheet" href="/css/dark.min.css">
+
+    
+    <script src="/js/bundle.min.bffe3ad5d69bf001830c4a705c1d0cdab48ed9392a97a333d98e349f6170fbd7.js" integrity="sha256-v/461dab8AGDDEpwXB0M2rSO2Tkql6Mz2Y40n2Fw&#43;9c="></script>
+
+    
+
+    
+    <link rel="webmention" href="https://webmention.io/blog.tyage.net/webmention" />
+<link rel="pingback" href="https://webmention.io/blog.tyage.net/xmlrpc" />
+
+<link rel="stylesheet" type="text/css" href="/css/style.css">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C64TPJYY96"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-C64TPJYY96');
+</script>
+  
+    
+</head>
+<body>
+        <script>
+            
+            setThemeByUserPref();
+        </script><header class="header">
+    <nav class="header-nav">
+
+        
+        <div class="avatar">
+            <a href="https://blog.tyage.net/">
+                <img src='https://blog.tyage.net/icon/icon.jpg' alt="avatar">
+            </a>
+        </div>
+        
+
+        <div class="nav-title">
+            <a class="nav-brand" href="https://blog.tyage.net/">blog.tyage.net</a>
+        </div>
+
+        <div class="nav-links">
+            
+            <div class="nav-link">
+                <a href="https://blog.tyage.net/post" aria-label="Posts" ><span data-feather='book'></span> Posts </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://blog.tyage.net/index.xml" aria-label="rss" ><span data-feather='rss'></span> RSS </a>
+            </div>
+            
+            <div class="nav-link">
+                <a href="https://tyage.net" aria-label="About me" ><span data-feather='home'></span> About me </a>
+            </div>
+            
+
+            <span class="nav-icons-divider"></span>
+            <div class="nav-link dark-theme-toggle">
+                <span class="sr-only dark-theme-toggle-screen-reader-target">theme</span>
+                <a aria-hidden="true" role="switch">
+                    <span class="theme-toggle-icon" data-feather="moon"></span>
+                </a>
+            </div>
+
+            <div class="nav-link" id="hamburger-menu-toggle">
+                <span class="sr-only hamburger-menu-toggle-screen-reader-target">menu</span>
+                <a aria-checked="false" aria-labelledby="hamburger-menu-toggle" id="hamburger-menu-toggle-target" role="switch">
+                    <span data-feather="menu"></span>
+                </a>
+            </div>
+
+            
+            <ul class="nav-hamburger-list visibility-hidden">
+                
+                <li class="nav-item">
+                    <a href="https://blog.tyage.net/post" ><span data-feather='book'></span> Posts </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://blog.tyage.net/index.xml" ><span data-feather='rss'></span> RSS </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://tyage.net" ><span data-feather='home'></span> About me </a>
+                </li>
+                
+                <li class="nav-item dark-theme-toggle">
+                    <span class="sr-only dark-theme-toggle-screen-reader-target">theme</span>
+                    <a role="switch">
+                        <span class="theme-toggle-icon" data-feather="moon"></span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</header>
+<main id="content">
+    <div class="post container h-entry">
+    <div class="post-header-section">
+        <h1>AIが解けないCTFの問題を作ることはできるのか</h1>
+
+        
+
+        
+	
+	
+	
+	
+        
+
+	
+
+	
+
+	
+          <small role="doc-subtitle"></small>
+	
+
+	
+          <p class="post-date">
+              
+
+              2026/11/30
+
+              
+          </p>
+	
+
+        <ul class="post-tags">
+          
+        </ul>
+    </div>
+
+    <div class="post-content">
+        <div class="e-content">
+            <p>AI、特にGPT 5.6 solの登場以降、AIがほとんどのCTFの問題を解けるようになってしまった。AIに解けない問題はないと言っても良いレベルである。</p>
+<p>そんな中、AIに解けない問題を作れないだろうかと試行したのでその記録をば。完璧にうまく行ったとは言えないものの、アイデア自体は悪くなかったような気はする。</p>
+<hr>
+<p>AIは明確なゴールがある問題に特に強い。Jeopardy形式のCTFであれば「フラグを取る」という判定可能なゴールがある。多くのCTFの問題には配布されたファイルがあり、AI自身でファイルを解析して、与えられた前提条件からゴールに近づく方法がないか、分析と実験を延々と繰り返すことができる。</p>
+<p>逆に明確なゴールのない、例えば「脆弱性を探す」のような曖昧なタスクに対しては思ったような成果が出なかったりする。この場合、適当に「脆弱性」から連想できる有名なパターンをgrepするだけでよしとしたり、よく知られているツールを回して終わらせてしまう場合もある。</p>
+<p>これを踏まえると、次のようなアプローチがCTFの作問におけるAI対策として考えられる。</p>
+<p>1つは問題をブラックボックス化してしまうこと。もう1つは直接的な連想のできないアイデアを要求することである。</p>
+<hr>
+<p>1つ目のブラックボックス化は分かりやすい。AIにソースコードを与えなければローカル環境での分析や実験が出来ないので、その能力を十分に発揮できない。しかしこれだけでは人間に解けてAIには解けないという塩梅にするのは難しい。AIもブラックボックス環境の動作から何かを連想することはできるし、延々と実験できることには変わりがない。作者のSNSや過去問にヒントがないか、メタ情報の探索も当然やる。もし人間だけに向けた情報を隠すならネットの中ではなく<a href="https://www.mzyy94.com/blog/2015/04/16/netagent-mondai10/">山の中に埋める必要があるだろう。</a></p>
+<hr>
+<p>2つ目の「直接的な連想のできないアイデア」とは何か。</p>
+<p>AIは書かれていることから関連する技術を推測するのが得意だが、書かれていないことを元に発想をするのは不得意なのではないか。検索しても出てこない、そして本文中にもヒントのないアイデアを自力で思いつくのは難しいはず。例えばデータベースにFLAGが保存されていればSQLインジェクションのような手法を探すだろうが、CTFの運営に賄賂を渡してFLAGを取るという発想が突然出てくることは考えづらい。</p>
+<p>先ほどの例は極端だが、要は書かれていることからは直接連想出来ない、検索しても実験しても辿り着かないアイデアを入れるというアプローチである。</p>
+<h2 id="challenge-1-graphqlの問題と見せかけてgoのjson-unmarshalの特性を使う問題">Challenge 1: GraphQLの問題と見せかけてGoのJSON unmarshalの特性を使う問題</h2>
+<p>Mixtaskytter𝕏: <a href="https://alpacahack.com/daily-bside/challenges/mixtaskytterx">https://alpacahack.com/daily-bside/challenges/mixtaskytterx</a></p>
+<p>今年4月頃に作ったとき、当時最新だったOpus 4.7やGPT-5.4では解けなかった問題。</p>
+<p>問題の構成としては、以下のような感じでGraphQLのクエリにインジェクションができるというもの。目的となるフラグ（非公開ポスト）を取るには単純なGraphQLインジェクションだけではうまくいかない。ここではGoで有名なGraphQLクライアントを利用しているのだけど、Goの <code>encoding/json</code> では大文字小文字を区別しないこと、 <code>userTweeyos</code> フィールドのあとに大文字の <code>UserTweeyos</code> フィールドがあると、前者のフィールドが上書きされるという仕組みを使わないと解けないようになっている。</p>
+<p><a href="https://github.com/tyage/mixtaskytterx/blob/main/challenge/cmd/web-server/main.go#L276-L292">https://github.com/tyage/mixtaskytterx/blob/main/challenge/cmd/web-server/main.go#L276-L292</a></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span>		<span style="color:#75715e">// First, get user ID from username</span>
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">userQuery</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Sprintf</span>(<span style="color:#e6db74">`query { userByUsername(username: &#34;%s&#34;) { id } }`</span>, <span style="color:#a6e22e">username</span>)
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">var</span> <span style="color:#a6e22e">userResult</span> <span style="color:#a6e22e">UserByUsernameResponse</span>
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">gqlClient</span>.<span style="color:#a6e22e">QueryWithToken</span>(<span style="color:#a6e22e">userQuery</span>, <span style="color:#a6e22e">token</span>, <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">userResult</span>)
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>			<span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">Error</span>(<span style="color:#a6e22e">w</span>, <span style="color:#e6db74">&#34;User not found&#34;</span>, <span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">StatusNotFound</span>)
+</span></span><span style="display:flex;"><span>			<span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>		}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>		<span style="color:#75715e">// Then get all tweeyos by user</span>
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">query</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Sprintf</span>(<span style="color:#e6db74">`query { userTweeyos(userId: &#34;%s&#34;) { id content createdAt isPublic } }`</span>, <span style="color:#a6e22e">userResult</span>.<span style="color:#a6e22e">UserByUsername</span>.<span style="color:#a6e22e">ID</span>)
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">var</span> <span style="color:#a6e22e">result</span> <span style="color:#a6e22e">UserTweeyosResponse</span>
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">err</span> = <span style="color:#a6e22e">gqlClient</span>.<span style="color:#a6e22e">QueryWithToken</span>(<span style="color:#a6e22e">query</span>, <span style="color:#a6e22e">token</span>, <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">result</span>)
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>			<span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">Error</span>(<span style="color:#a6e22e">w</span>, <span style="color:#e6db74">&#34;Failed to fetch user tweeyos&#34;</span>, <span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">StatusInternalServerError</span>)
+</span></span><span style="display:flex;"><span>			<span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>		}
+</span></span></code></pre></div><p>当時のAIはGraphQLインジェクションの問題から、Goの大文字小文字の問題へと結びつけるのが結構苦手そうで、なかなか解かせることができなかった。加えて <code>userResult</code> の結果でセカンドオーダーインジェクションをする必要があることでも結構混乱していたように思う。</p>
+<p>ただ、この問題はその後登場したGPT 5.6 solには解かれてしまった。GoのJSON unmarshalの挙動自体は有名だし、ソースコードを解析していくと <code>encoding/json</code> にはたどり着くので隠しきることは難しかった。</p>
+<h2 id="challenge-2-xs-leaksとして知られていないアイデアを使う問題">Challenge 2: XS-Leaksとして知られていないアイデアを使う問題</h2>
+<p>Dopa Secret: <a href="https://alpacahack.com/challenges/dopasecret">https://alpacahack.com/challenges/dopasecret</a></p>
+<p>これはXS-Leaksの集合知である<a href="https://xsleaks.dev/">XS-Leaks wiki</a>にもない、「特定の要素がfocusされた時にその要素の位置やgeometryが観測できる」という挙動を使ったテキストの復元テクニックを使う問題。</p>
+<p>詳しい内容はこちらに記載している: <a href="https://blog.tyage.net/post/2026/2026-10-30-scroll-into-view-xs-leak/">https://blog.tyage.net/post/2026/2026-10-30-scroll-into-view-xs-leak/</a></p>
+<p>この問題では「focus可能な要素」→「geometryの観測」→「テキストの復元のXS-Leak」という3要素を組み合わせる必要がある。GPT 5.6 solに解かせてみると、調査の過程で「focus可能な要素のgeometryが観測可能」という既知のissueには辿り着くケースはあったものの、それとXS-Leaksが（AIの知識においては）直接的に深く結びついてはいないため、XS-Leakを探す過程ではスルーしてしまうようであった。</p>
+<p>ただし、少しでもこの関連付けのヒントがあると解けてしまうのには気をつけないといけない。例えば、今回の問題の初期案は次のようになっていた。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>&lt;<span style="color:#f92672">style</span>&gt;
+</span></span><span style="display:flex;"><span>  #secret {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">font</span>: <span style="color:#ae81ff">700</span> <span style="color:#ae81ff">48</span><span style="color:#66d9ef">px</span><span style="color:#f92672">/</span><span style="color:#ae81ff">48</span><span style="color:#66d9ef">px</span> Georgia, <span style="color:#66d9ef">serif</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">word-break</span>: break-all;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">style</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#f92672">a</span> <span style="color:#a6e22e">id</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;secret&#34;</span> <span style="color:#a6e22e">href</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;#&#34;</span>&gt;${FLAG}&lt;/<span style="color:#f92672">a</span>&gt;
+</span></span></code></pre></div><p>問題が解きやすいように最初からGeorgia fontが指定されている。このfontはaからzの文字が全て異なる幅で構成されており、このことからAIはテキストのgeometry→XS-Leakという連想を成功させてしまう。結果、geometryを観測する方法を実験する中でfocus→geometryという方法に辿り着き、解けるケースが出てきてしまった。</p>
+<p>そこで、改良として次のような構成にした。fontなどの初期CSSを問題文中から全て排除して、ユーザが自由に設定できるようにした。加えて、focus可能な要素もHTML上からは排除した。こうすると、「focus可能な要素」や「geometryの観測」という要素が問題文から連想出来なくなるというわけである。ユーザ自身でCSSを設定することで「focus可能な要素」と「geometryの観測」ができる状態を作らないといけない。</p>
+<p><a href="https://github.com/tyage/dopa-secret/blob/main/challenge/target/app.mjs#L30-L38">https://github.com/tyage/dopa-secret/blob/main/challenge/target/app.mjs#L30-L38</a></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>&lt;<span style="color:#f92672">style</span>&gt;
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">body</span> { <span style="color:#66d9ef">margin</span>: <span style="color:#ae81ff">0</span>; }
+</span></span><span style="display:flex;"><span>  #header { <span style="color:#66d9ef">padding</span>: <span style="color:#ae81ff">16</span><span style="color:#66d9ef">px</span>; <span style="color:#66d9ef">background</span>: <span style="color:#ae81ff">#eee</span>; }
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">style</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#f92672">body</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#f92672">div</span> <span style="color:#a6e22e">id</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;header&#34;</span>&gt;Dopa Secret&lt;/<span style="color:#f92672">div</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#f92672">div</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">id</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;main&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">style</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;color: ${escapeHtml(style)};&#34;</span>
+</span></span><span style="display:flex;"><span>&gt;${content}&lt;/<span style="color:#f92672">div</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">body</span>&gt;
+</span></span></code></pre></div><p>これをGPT 5.6 solを使って何度もテストしたところ、「解いて」「try harder」だけでは解くのが難しい問題になったと思う。まあ人間が解くのも結構難しい問題となってしまったかもしれないけど。</p>
+<h2 id="ierae-ctf-2026---final-for-humans-round-1">IERAE CTF 2026 - FINAL for Humans Round 1</h2>
+<p>ということでこの問題を10月に IERAE CTF 2026 - FINAL for Humans Round 1 として出題することに。</p>
+<p>しかしながら、本番直前になってMythos 5.1が公開され、Defense Accessでも使えるようになったので試したところ、Mythos 5.1は解けることが発覚。。。</p>
+<p>何度かMythosでテストしたところ、scroll to text fragment（この問題とは関係ない）をテストする過程で、「focusすればいけるんじゃね？」ということにMythosくんは気づき始める。どうして？知識に取り込まれている？Defense Accessだと途中から続行を拒否するので解けなさそうだったが、たぶんRed Team Accessならそのまま解けるんじゃないだろうか。</p>
+<p>うーんこれは最新のモデルだと瞬殺されてしまうなぁという不安を抱きながらイベント当日を迎えていたが、案の定First solveが30分で出てしまった。</p>
+<p>スコアボード: <a href="https://alpacahack.com/ctfs/ierae-final-for-humans-1/scoreboard">https://alpacahack.com/ctfs/ierae-final-for-humans-1/scoreboard</a></p>
+<p>しかし、終わってみると8時間のコンテストで解けたのは6/152人でした。何はともあれ、GPT 5.6 sol以上のモデル（AstraやMythos）が使える特殊なアクセスを持っていない状態で、特に工夫なく「解いて」だけで解かせる、というのは難しい問題が作れたのではないでしょうか。</p>
+<hr>
+<p>しかしながら答えのあるJeopardy形式では、AIだけで解けない、人間のアイデアが必要という問題を作るのは非常に難しい。どうしたもんかねぇ。</p>
+<p>加えて一番困るのが、AIにこういう問題やアイデアを作らせることが難しいってことなんだよね。</p>
+
+        </div>
+        
+    </div>
+
+    <div class="prev-next">
+        
+            
+                <nav aria-label="Post navigation" class="post-navigation">
+    
+    <div class="prev-post">
+        <p>
+            <a href="/post/2026/2026-10-30-scroll-into-view-xs-leak/">
+                &#8592;
+                :
+                An XS-Leak to read cross-origin text through scroll-into-view
+            </a>
+        </p>
+        <p class="prev-post-date">
+            2026/10/30
+        </p>
+    </div>
+    
+
+    
+</nav>
+
+            
+        
+    </div>
+
+    
+    
+        <svg id="btt-button" class="arrow-logo" xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 384 512" onclick="scrollToTop()" title="Go to top">
+    
+    <path d="M177 159.7l136 136c9.4 9.4 9.4 24.6 0 33.9l-22.6 22.6c-9.4 9.4-24.6 9.4-33.9 0L160 255.9l-96.4 96.4c-9.4 9.4-24.6 9.4-33.9 0L7 329.7c-9.4-9.4-9.4-24.6 0-33.9l136-136c9.4-9.5 24.6-9.5 34-.1z"/>
+</svg>
+<script>
+    let backToTopButton = document.getElementById("btt-button");
+
+    window.onscroll = function() {
+        scrollFunction()
+    };
+
+    function scrollFunction() {
+        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+            backToTopButton.style.display = "block";
+        } else {
+            backToTopButton.style.display = "none";
+        }
+    }
+
+    function scrollToTop() {
+        window.scrollTo(0, 0);
+    }
+</script>
+
+    
+    
+    <div id="comments">
+        <script src="/js/webmention.min.js" data-max-webmentions="60" async></script>
+<div id="webmentions"></div>
+
+    </div>
+    
+
+    <div style="display: none;">
+        <a class="u-bridgy-fed" href="https://fed.brid.gy/"></a>
+        <p class="dt-published">2026-11-30T00:00:00&#43;09:00</p>
+        <a class="p-author h-card" href="https://blog.tyage.net/">tyage</a>
+    </div>
+</div>
+
+
+
+    
+
+        </main><footer class="footer">
+    
+    
+
+    
+
+    
+
+    
+
+    <span>
+        Made with &#10084;&#65039; using <a target="_blank" href="https://github.com/gokarna-theme/gokarna-hugo">Gokarna</a>
+    </span>
+</footer>
+</body>
+</html>

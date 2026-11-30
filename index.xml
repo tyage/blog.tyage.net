@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Fri, 30 Oct 2026 00:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://blog.tyage.net/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>AIが解けないCTFの問題を作ることはできるのか</title>
+				<link>https://blog.tyage.net/post/2026/2026-11-30-ai-ctf/</link>
+				<pubDate>Mon, 30 Nov 2026 00:00:00 +0900</pubDate>
+				<guid>https://blog.tyage.net/post/2026/2026-11-30-ai-ctf/</guid>
+				<description>&lt;p&gt;AI、特にGPT 5.6 solの登場以降、AIがほとんどのCTFの問題を解けるようになってしまった。AIに解けない問題はないと言っても良いレベルである。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>An XS-Leak to read cross-origin text through scroll-into-view</title>
 				<link>https://blog.tyage.net/post/2026/2026-10-30-scroll-into-view-xs-leak/</link>
